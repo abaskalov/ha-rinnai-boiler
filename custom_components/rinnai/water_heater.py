@@ -24,7 +24,7 @@ async def async_setup_entry(
 class RinnaiWaterHeater(RinnaiEntity, WaterHeaterEntity):
     """Контур ГВС."""
 
-    _attr_temperature_unit = UnitOfTemperature.CELSIUS
+    _attr_native_temperature_unit = UnitOfTemperature.CELSIUS
     _attr_supported_features = (
         WaterHeaterEntityFeature.TARGET_TEMPERATURE
         | WaterHeaterEntityFeature.OPERATION_MODE
@@ -37,11 +37,11 @@ class RinnaiWaterHeater(RinnaiEntity, WaterHeaterEntity):
         super().__init__(coordinator, "water_heater", "ГВС")
 
     @property
-    def current_temperature(self) -> float | None:
+    def native_current_temperature(self) -> float | None:
         return self._data.get("hw_cur")
 
     @property
-    def target_temperature(self) -> float | None:
+    def native_target_temperature(self) -> float | None:
         return self._data.get("hw_set")
 
     @property

@@ -35,7 +35,7 @@ class RinnaiClimate(RinnaiEntity, ClimateEntity):
     """Отопление: по воздуху в доме или по теплоносителю."""
 
     _attr_translation_key = "heating"
-    _attr_temperature_unit = UnitOfTemperature.CELSIUS
+    _attr_native_temperature_unit = UnitOfTemperature.CELSIUS
     _attr_hvac_modes = [HVACMode.HEAT, HVACMode.OFF]
     _attr_preset_modes = [PRESET_ROOM, PRESET_CIRCUIT]
     _attr_supported_features = (
@@ -70,13 +70,13 @@ class RinnaiClimate(RinnaiEntity, ClimateEntity):
     # ---------- температуры ----------
 
     @property
-    def current_temperature(self) -> float | None:
+    def native_current_temperature(self) -> float | None:
         # Температуру теплоносителя котёл не сообщает, так что в обоих
         # режимах показываем воздух в доме — единственный живой датчик.
         return self._data.get("room_cur")
 
     @property
-    def target_temperature(self) -> float | None:
+    def native_target_temperature(self) -> float | None:
         key = "circuit_set" if self._circuit_mode else "room_set"
         value = self._data.get(key)
         if value is None:
